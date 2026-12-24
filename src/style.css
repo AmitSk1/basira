@@ -81,6 +81,7 @@ a { color: var(--green); text-underline-offset: .2em; }
 .cover svg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
 .cover-49 { --cover: #e3b95b; color: #45320a; }
 .cover-12 { --cover: #2d2a5c; color: #d6d2f5; }
+.cover-17 { --cover: #123b4f; color: #f0dca4; }
 .cover-105 { --cover: #8d3b26; color: #f6d3c4; }
 .cover-106 { --cover: #c9b48a; color: #40331a; }
 .cover-48 { --cover: #1d4560; color: #bcdcec; }
@@ -92,6 +93,7 @@ a { color: var(--green); text-underline-offset: .2em; }
 .hero { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: center; padding: clamp(1.5rem, 4vw, 3rem) clamp(1.5rem, 5vw, 4rem); border-radius: 28px; background: #1d5a44; color: #fff; }
 .hero-49 { background: #6d4c0c; }
 .hero-12 { background: #45418a; }
+.hero-17 { background: #1c5670; }
 .hero-105 { background: #7a3220; }
 .hero-106 { background: #665329; }
 .hero-48 { background: #2b5f80; }

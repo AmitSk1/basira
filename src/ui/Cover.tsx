@@ -39,6 +39,14 @@ function Art({ num }: { num: Surah['num'] }) {
       <path d="M0 246q46 -20 92 0M108 200q46 -18 92 0" opacity=".45" />
     </g>
   }
+  if (num === 17) {
+    return <g fill="none" stroke="currentColor" strokeWidth="2">
+      <path d="M118 104a20 20 0 1 0 14 34a24 24 0 0 1 -14 -34z" fill="currentColor" stroke="none" />
+      {([[34, 112], [58, 134], [168, 108], [156, 160], [30, 168], [92, 172]] as const).map(([x, y], i) => <circle key={i} cx={x} cy={y} r={i % 2 ? 1.8 : 2.8} fill="currentColor" stroke="none" />)}
+      <path d="M12 232Q100 128 164 226" strokeDasharray="1 9" strokeLinecap="round" strokeWidth="4" opacity=".8" />
+      <path d="M0 300v-52h14v-16h20v16h30v52M112 300v-46h18v-10a24 24 0 0 1 48 0v10h22v46" fill="currentColor" stroke="none" opacity=".85" />
+    </g>
+  }
   if (num === 12) {
     const stars = [[28, 112], [56, 100], [44, 136], [22, 158], [76, 126], [60, 164], [172, 112], [150, 134], [178, 146], [136, 166], [166, 178]] as const
     return <g fill="currentColor">
