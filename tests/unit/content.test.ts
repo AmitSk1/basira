@@ -8,7 +8,7 @@ import type { Question, VerseId } from '../../src/content/types'
 import { stableOrder } from '../../src/shuffle'
 import { tokenize } from '../../src/ui/Rich'
 
-const LENGTHS: Record<number, number> = { 1: 7, 105: 5, 106: 4, 12: 111, 17: 111, 18: 110, 19: 98, 49: 18, 48: 29 }
+const LENGTHS: Record<number, number> = { 1: 7, 105: 5, 106: 4, 12: 111, 17: 111, 18: 110, 19: 98, 20: 135, 49: 18, 48: 29 }
 const questions = [...questionById.values()].map((e) => e.question)
 
 /** כל המחרוזות בתוך אובייקט תוכן */
@@ -18,7 +18,7 @@ const allText = strings([surahs, notes])
 
 describe('היקף הקורס', () => {
   it('סדר הלימוד, ואין פסוקים בערבית שאינם בקורס', () => {
-    expect(surahs.map((s) => s.num)).toEqual([1, 105, 106, 12, 17, 18, 19, 49, 48])
+    expect(surahs.map((s) => s.num)).toEqual([1, 105, 106, 12, 17, 18, 19, 20, 49, 48])
     expect(Object.keys(arabic)).toHaveLength(Object.values(LENGTHS).reduce((a, b) => a + b, 0))
   })
 })

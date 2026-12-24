@@ -39,6 +39,15 @@ function Art({ num }: { num: Surah['num'] }) {
       <path d="M0 246q46 -20 92 0M108 200q46 -18 92 0" opacity=".45" />
     </g>
   }
+  if (num === 20) {
+    return <g fill="none" stroke="currentColor" strokeWidth="2">
+      <path d="M0 300V236L58 128l30 46 26-34 86 118v42z" fill="currentColor" stroke="none" opacity=".16" />
+      <path d="M100 176c30 30 34 46 34 62a34 34 0 0 1 -68 0c0-14 8-20 12-34 6 6 9 11 11 17 6-14 11-26 11-45z" fill="currentColor" stroke="none" />
+      <path d="M100 222c11 11 13 18 13 25a13 13 0 0 1 -26 0c0-9 9-13 13-25z" fill="#5c2a14" stroke="none" />
+      <path d="M168 284L176 148q2-14-9-15t-12 11" strokeWidth="5" strokeLinecap="round" />
+      <path d="M0 284h200" opacity=".5" />
+    </g>
+  }
   if (num === 19) {
     const fronds = [[-62, 6], [-54, -22], [-30, -44], [30, -44], [54, -22], [62, 6]] as const
     return <g fill="none" stroke="currentColor" strokeWidth="2">
