@@ -29,14 +29,14 @@ export function Home() {
         <Cover surah={hero} />
         <div className="hero-text">
           <h1>{current ? hero.name : 'הקוראן, מן ההתחלה'}</h1>
-          <p className="hero-sub">{current ? `״${hero.meaning}״. ${hero.question}` : 'שלוש סורות בעברית פשוטה, עם הערות אורי רובין, מילים בערבית ומבט של חוקר. לא צריך לדעת דבר מראש.'}</p>
+          <p className="hero-sub">{current ? `״${hero.meaning}״. ${hero.question}` : 'סורות שלמות בעברית פשוטה: הסיפורים, הערות אורי רובין, מילים בערבית והקשר למזרח התיכון. לא צריך לדעת דבר מראש.'}</p>
           {current
             ? <button type="button" className="btn btn-light" onClick={() => go(last!, { resume: true })}>המשך קריאה: {pageTitle(current.surah, current.page)}</button>
             : <button type="button" className="btn btn-light" onClick={() => go(hrefOf(hero.num, { k: 'intro' }))}>להתחיל בסורת הפתיחה</button>}
         </div>
       </section>
       <section className="shelf" aria-labelledby="shelf-h">
-        <header><h2 id="shelf-h">שלוש הסורות</h2><p>{complete === 0 ? 'מוצגות בסדר הלימוד המומלץ. אפשר להתחיל מכל אחת.' : `הושלמו ${complete} מתוך 3`}</p></header>
+        <header><h2 id="shelf-h">הסורות</h2><p>{complete === 0 ? 'מוצגות בסדר הלימוד המומלץ. אפשר להתחיל מכל אחת.' : `הושלמו ${complete} מתוך ${surahs.length}`}</p></header>
         <ol>
           {surahs.map((s) => {
             const p = progressOf(s, { done, exams })

@@ -106,9 +106,14 @@ function AnalystPage({ s }: { s: Surah }) {
 
 function EndingPage({ s }: { s: Surah }) {
   const e = s.ending
-  const parts: [string, string[]][] = [['מה התרחש או נטען', e.happened], ['מה ההשלכות', e.implications], ['היכן פוגשים זאת היום', e.today]]
+  const parts: [string, string[]][] = [['מה התרחש או נטען', e.happened], ['מה ההשלכות', e.implications], ['היכן פוגשים זאת, בקצרה', e.today]]
   return <>
-    <header className="unit-head"><p>סורה {s.num}, {s.name}</p><h1 tabIndex={-1}>סיכום הסורה</h1></header>
+    <header className="unit-head"><p>סורה {s.num}, {s.name}</p><h1 tabIndex={-1}>סיכום הסורה</h1><p className="lead">הסורה כולה, מן הפסוק הראשון עד האחרון, ומה היא אומרת היום.</p></header>
+    <section className="story" data-a><h2>מההתחלה ועד הסוף</h2></section>
+    {e.story.map((c) => <section key={c.from} className="story-part" data-a>
+      <h3><Txt>{c.title}</Txt> <small><Txt>{`פסוקים ${rangeOf(c)}`}</Txt></small></h3>{c.body.map((x, i) => <p key={i}><Rich>{x}</Rich></p>)}</section>)}
+    <section className="story" data-a><h2>הקשר למזרח התיכון היום</h2></section>
+    {e.now.map((c) => <section key={c.title} className="story-part story-now" data-a><h3><Txt>{c.title}</Txt></h3>{c.body.map((x, i) => <p key={i}><Rich>{x}</Rich></p>)}</section>)}
     {parts.map(([t, items]) => <section key={t} className="analyst-part" data-a><h2>{t}</h2><ul>{items.map((x, i) => <li key={i}><Rich>{x}</Rich></li>)}</ul></section>)}
     <section data-a><h2>ציטוטים שכדאי לזכור</h2></section>
     {e.quotes.map((q) => <div key={q.t}><Blocks items={[{ k: 'quote', v: q.v, t: q.t, page: q.page }]} /><p className="quote-why">{q.why}</p></div>)}

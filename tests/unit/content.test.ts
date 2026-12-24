@@ -8,7 +8,7 @@ import type { Question, VerseId } from '../../src/content/types'
 import { stableOrder } from '../../src/shuffle'
 import { tokenize } from '../../src/ui/Rich'
 
-const LENGTHS = { 1: 7, 49: 18, 48: 29 }
+const LENGTHS: Record<number, number> = { 1: 7, 105: 5, 106: 4, 12: 111, 49: 18, 48: 29 }
 const questions = [...questionById.values()].map((e) => e.question)
 
 /** כל המחרוזות בתוך אובייקט תוכן */
@@ -16,10 +16,10 @@ const strings = (x: unknown): string[] =>
   typeof x === 'string' ? [x] : x && typeof x === 'object' ? Object.values(x).flatMap(strings) : []
 const allText = strings([surahs, notes])
 
-describe('גבול הפיילוט', () => {
-  it('שלוש סורות בלבד, 54 פסוקים', () => {
-    expect(surahs.map((s) => s.num)).toEqual([1, 49, 48])
-    expect(Object.keys(arabic)).toHaveLength(54)
+describe('היקף הקורס', () => {
+  it('סדר הלימוד, ואין פסוקים בערבית שאינם בקורס', () => {
+    expect(surahs.map((s) => s.num)).toEqual([1, 105, 106, 12, 49, 48])
+    expect(Object.keys(arabic)).toHaveLength(Object.values(LENGTHS).reduce((a, b) => a + b, 0))
   })
 })
 
@@ -42,6 +42,12 @@ describe.each(surahs)('סורה $num', (s) => {
       expect(u.words.length, u.id).toBeLessThanOrEqual(5)
       expect(u.practice.length, u.id).toBeGreaterThanOrEqual(1)
     }
+  })
+  it('הסיכום מספר את הסורה כולה, מן הפסוק הראשון עד האחרון, ומחבר אותה להיום', () => {
+    let at = 0
+    for (const c of s.ending.story) { expect(c.from, c.title).toBe(at + 1); expect(c.to).toBeGreaterThanOrEqual(c.from); at = c.to }
+    expect(at).toBe(s.verses)
+    expect(s.ending.now.length).toBeGreaterThanOrEqual(3)
   })
   it('שמונה שאלות במבחן שמכסות את כל התחומים', () => {
     expect(s.exam).toHaveLength(8)
@@ -117,7 +123,7 @@ describe('הפניות וטקסט', () => {
   it('כרטיסי מילים מלאים, ואין ערבוב של ערבית ועברית באותה מילה', () => {
     for (const { word: w } of wordById.values()) {
       expect(w.ar).toMatch(/[\u064b-\u0652\u0670]/)
-      expect(w.tr, w.id).toMatch(/[\u05b0-\u05bb]/)
+      expect(w.tr, w.id).toMatch(/[\u05b0-\u05bc]/)
       for (const f of [w.he, w.lemma, w.lemmaTr, w.lemmaHe, w.root, w.register]) expect(f).not.toBe('')
     }
     for (const t of allText) expect(t).not.toMatch(/[א-ת\u05b0-\u05c7][\u0600-\u06ff]|[\u0600-\u06ff][א-ת\u05b0-\u05c7]/)

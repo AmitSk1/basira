@@ -80,6 +80,9 @@ a { color: var(--green); text-underline-offset: .2em; }
 .cover::after { content: ''; position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: 5%; background: linear-gradient(to left, rgb(0 0 0 / .22), rgb(255 255 255 / .1) 60%, transparent); }
 .cover svg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
 .cover-49 { --cover: #e3b95b; color: #45320a; }
+.cover-12 { --cover: #2d2a5c; color: #d6d2f5; }
+.cover-105 { --cover: #8d3b26; color: #f6d3c4; }
+.cover-106 { --cover: #c9b48a; color: #40331a; }
 .cover-48 { --cover: #1d4560; color: #bcdcec; }
 .cover-ar { position: absolute; inset-inline: 0; inset-block-start: 5%; text-align: center; font: 400 clamp(1.7rem, 21cqi, 4rem)/1.7 'Amiri Quran', serif; }
 .cover { container-type: inline-size; }
@@ -88,6 +91,9 @@ a { color: var(--green); text-underline-offset: .2em; }
 .home { max-inline-size: 1180px; margin-inline: auto; padding: 0 clamp(1rem, 4vw, 2.5rem) 4rem; }
 .hero { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: center; padding: clamp(1.5rem, 4vw, 3rem) clamp(1.5rem, 5vw, 4rem); border-radius: 28px; background: #1d5a44; color: #fff; }
 .hero-49 { background: #6d4c0c; }
+.hero-12 { background: #45418a; }
+.hero-105 { background: #7a3220; }
+.hero-106 { background: #665329; }
 .hero-48 { background: #2b5f80; }
 .hero h1 { font-size: clamp(2.2rem, 5.4vw, 3.9rem); }
 .hero-sub { margin-block: 1rem 1.75rem; font-size: clamp(1.1rem, 1.7vw, 1.35rem); max-inline-size: 32em; }
@@ -255,6 +261,12 @@ a { color: var(--green); text-underline-offset: .2em; }
 .panel-ar { font: 400 2.1rem/2 'Amiri Quran', serif; color: var(--green); }
 .inline-ar { font: 400 1.5rem/2 'Amiri Quran', serif; }
 .word-hero { display: flex; align-items: center; justify-content: space-between; } .word-hero .save { position: static; }
+.story { margin-block-start: 2.5rem; }
+.story-part { margin-block-start: 1.6rem; }
+.story-part h3 { font-size: 1.15em; margin-block-end: .4rem; }
+.story-part h3 small { font-weight: 400; color: var(--soft); white-space: nowrap; }
+.story-part p + p { margin-block-start: .8rem; }
+.story-now { padding-inline-start: 1.1rem; border-inline-start: 3px solid var(--green); }
 .word-hero-tr { font-size: 1.35rem; margin-block-start: 0 !important; }
 .panel dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .6rem 1.1rem; }
 .panel dt { color: var(--soft); font-size: 1rem; line-height: 1.9; }

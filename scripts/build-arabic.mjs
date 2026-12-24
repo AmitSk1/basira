@@ -1,4 +1,4 @@
-// מפיק את src/content/arabic.json: 54 פסוקי הפיילוט בלבד.
+// מפיק את src/content/arabic.json: הסורות שבקורס בלבד.
 // הנוסח: עות'מאני, מסורת חפץ (fawazahmed0/quran-api, מהדורת ara-quranuthmanihaf).
 // ההצלבה: ara-quransimple מאותו מאגר, ו-quran-json (The Noble Qur'an Encyclopedia).
 // שימוש: node scripts/build-arabic.mjs <uthmani.json> <simple.json> <quran-json/dist/quran.json>
@@ -12,16 +12,17 @@ const simple = byKey(load(simplePath).quran)
 const enc = new Map(load(encPath).flatMap((s) => s.verses.map((v) => [`${s.id}:${v.id}`, v.text])))
 
 // שלד עיצורי: השוואה שאינה תלויה בהבדלי כתיב בין מהדורות (אלף, המזה, ניקוד)
-const skeleton = (t) => t.replace(/[^\u0621-\u064a]/g, '').replace(/[اأإآءؤئويىـ]/g, '')
+// 12:50: המילה ״אשר״ (נקבה רבות) נכתבת בלמ״ד אחת או בשתיים, לפי המהדורה
+const skeleton = (t) => t.replace(/[^\u0621-\u064a]/g, '').replace(/[اأإآءؤئويىـ]/g, '').replace('نسةللتقطعن', 'نسةلتقطعن')
 
-const LENGTHS = { 1: 7, 48: 29, 49: 18 }
+const LENGTHS = { 1: 7, 12: 111, 48: 29, 49: 18, 105: 5, 106: 4 }
 const out = {}
 for (const [s, n] of Object.entries(LENGTHS)) {
   if (uth.has(`${s}:${n + 1}`)) throw new Error(`surah ${s} is longer than ${n}`)
   for (let v = 1; v <= n; v++) {
     const k = `${s}:${v}`
     // בקובץ המקור נוסף רווח שגוי בין תנוין פתוח לאלף שאחריו
-    const text = uth.get(k).replace(/([\u08f0-\u08f2]) (?=ا(\s|$|[\u06d6-\u06dc]))/g, '$1').trim()
+    const text = uth.get(k).replace(/([\u08f0-\u08f2]) (?=[اى](\s|$|[\u06d6-\u06dc]))/g, '$1').replace(/\u200f/g, '').trim()
     let plain = simple.get(k)
     if (s !== '1' && v === 1) plain = plain.split(' ').slice(4).join(' ') // הבסמלה מצורפת לפסוק 1
     const [a, b, c] = [text, plain, enc.get(k)].map(skeleton)

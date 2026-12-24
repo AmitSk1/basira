@@ -102,7 +102,7 @@ export interface Analyst {
 }
 
 export interface Surah {
-  num: 1 | 48 | 49
+  num: number
   verses: number
   name: string
   ar: string
@@ -122,6 +122,10 @@ export interface Surah {
   units: Unit[]
   analyst: Analyst
   ending: {
+    /** הסורה כולה כרצף אחד, מן הפסוק הראשון עד האחרון */
+    story: { from: number; to: number; title: string; body: Rich[] }[]
+    /** הקשר למזרח התיכון היום */
+    now: { title: string; body: Rich[] }[]
     happened: Rich[]
     implications: Rich[]
     today: Rich[]

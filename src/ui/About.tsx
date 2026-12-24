@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { surahs } from '../content'
 import { sources } from '../content/sources'
 import { VOICES } from './Blocks'
 import { Txt } from './Rich'
@@ -14,15 +15,15 @@ export function About() {
   return (
     <main className="narrow">
       <h1 tabIndex={-1}>על הקורס</h1>
-      <p className="lead">זהו פיילוט של שלוש סורות: 1, 49 ו־48. הוא נועד לקריאה עצמאית, בלי ידע קודם ובלי הספר ביד.</p>
+      <p className="lead">בקורס עכשיו {surahs.length} סורות מלאות, והוא ממשיך לגדול. הוא נועד לקריאה עצמאית, בלי ידע קודם ובלי הספר ביד.</p>
       <h2>מי מדבר כאן</h2>
       <p>כדי שתמיד תדעו על מה נשענת קביעה, הפסקאות מסומנות:</p>
       <dl className="voices">{Object.entries(VOICES).map(([k, v]) => <div key={k} className={`voice-${k}`}><dt className="voice-tag">{v.name}</dt><dd>{v.about}</dd></div>)}
         <div><dt className="voice-tag">תרגום אורי רובין</dt><dd>ציטוט קצר מן הספר, תמיד עם מספר עמוד.</dd></div></dl>
       <h2>הספר</h2>
-      <p>הקוראן, תרגום מערבית מאת אורי רובין, מהדורת 2005. ההערות נבדקו מול תמונות העמודים 1 ו־<Txt>420–427</Txt>, ומובאות כאן בסיכום שלנו עם הפניה לעמוד.</p>
+      <p>הקוראן, תרגום מערבית מאת אורי רובין, מהדורת 2005. ההערות נבדקו מול תמונות העמודים של כל סורה: <Txt>{surahs.map((s) => s.pages).join(', ')}</Txt>, ומובאות כאן בסיכום שלנו עם הפניה לעמוד.</p>
       <h2>הטקסט הערבי</h2>
-      <p>נוסח עות׳מאני במסורת חפץ. כל 54 הפסוקים הוצלבו, אות באות של העיצורים, מול שתי מהדורות דיגיטליות נוספות. הגופן הוא Amiri Quran.</p>
+      <p>נוסח עות׳מאני במסורת חפץ. כל {surahs.reduce((n, s) => n + s.verses, 0)} הפסוקים הוצלבו, אות באות של העיצורים, מול שתי מהדורות דיגיטליות נוספות. הגופן הוא Amiri Quran.</p>
       <h2>איך לקרוא את התעתיק</h2>
       <p>התעתיק עוזר להגות, אבל אינו מחליף שמיעה. אלה האותיות שנשמעות אחרת מן העברית:</p>
       <ul className="letters">{LETTERS.map(([ar, he, how]) => <li key={ar}><span className="word-ar" lang="ar">{ar}</span><b>{he}</b><span>{how}</span></li>)}</ul>

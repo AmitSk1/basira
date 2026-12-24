@@ -14,10 +14,10 @@ const answer = async (page: Page, scope: string, id: string, right: boolean) => 
 
 test.beforeEach(({ page }) => { page.on('pageerror', (e) => { throw e }) })
 
-test('בית: שלוש סורות בסדר 1, 49, 48 והתחלת לימוד', async ({ page }) => {
+test('בית: הסורות בסדר הלימוד והתחלת לימוד', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
-  await expect(page.locator('.shelf li strong')).toHaveText(['אל־פאתחה', 'אל־חוג׳וראת', 'אל־פתח'])
+  await expect(page.locator('.shelf li strong')).toHaveText(['אל־פאתחה', 'אל־פיל', 'קוריש', 'יוסף', 'אל־חוג׳וראת', 'אל־פתח'])
   await page.getByRole('button', { name: 'להתחיל בסורת הפתיחה' }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('אל־פאתחה')
   await page.getByRole('button', { name: /הלאה/ }).click()
@@ -121,7 +121,7 @@ test('מבחן: רענון באמצע, ציון, טעות לחזרה ותיקו�
 })
 
 test('כל העמודים: בלי גלילה לצדדים, ובלי בעיות נגישות בבהיר ובכהה', async ({ page }) => {
-  test.setTimeout(180_000)
+  test.setTimeout(300_000)
   const pages = ['', 'me', 'about', ...surahs.flatMap((s) => ['intro', ...s.units.map((_, i) => i + 1), 'analyst', 'ending', 'exam'].map((p) => `s${s.num}-${p}`))]
   await page.goto('/')
   await page.addStyleTag({ content: '*{animation:none!important;transition:none!important}' })
@@ -131,7 +131,7 @@ test('כל העמודים: בלי גלילה לצדדים, ובלי בעיות �
     await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true }))
     await noSideScroll(page)
     // סריקה מלאה לדוגמה אחת מכל סוג עמוד
-    if (/^(|me|about|s49-(intro|2|exam)|s48-(1|6|analyst|ending))$/.test(p)) for (const scheme of ['light', 'dark'] as const) {
+    if (/^(|me|about|s49-(intro|2|exam)|s48-(1|6|analyst|ending)|s12-(5|ending)|s105-1)$/.test(p)) for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme })
       const { violations } = await new AxeBuilder({ page }).analyze()
       expect(violations.map((v) => `${p} ${scheme} ${v.id}: ${v.nodes[0]?.html} ${v.nodes[0]?.failureSummary}`)).toEqual([])

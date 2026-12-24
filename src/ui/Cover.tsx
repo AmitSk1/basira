@@ -1,6 +1,6 @@
 import type { Surah } from '../content/types'
 
-/** שלושה ציורי כריכה, כל אחד מתוך הסורה: שער, חדרים סביב חצר, וזרע שצומח */
+/** ציור כריכה מתוך כל סורה: שער, להקת ציפורים, שתי דרכי שיירה, חלום מעל בור, חדרים סביב חצר, וזרע שצומח */
 function Art({ num }: { num: Surah['num'] }) {
   if (num === 1) {
     return <g fill="none" stroke="currentColor">
@@ -20,6 +20,33 @@ function Art({ num }: { num: Surah['num'] }) {
       </g>)}
       <circle cx="124" cy="204" r="5" fill="currentColor" />
       {[14, 25, 36].map((r) => <path key={r} d={`M${124 - r} 204a${r} ${r} 0 0 1 ${r} ${-r}`} fill="none" stroke="currentColor" strokeWidth="1.6" opacity={1 - r / 48} />)}
+    </g>
+  }
+  if (num === 105) {
+    const birds = [[40, 118], [92, 106], [148, 122], [64, 146], [120, 150], [168, 164], [34, 178], [90, 184], [142, 198]] as const
+    return <g fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+      {birds.map(([x, y], i) => <path key={i} opacity={0.45 + (i % 4) * 0.18} d={`M${x - 15} ${y - 5}q9 -8 15 4q6 -12 15 -4`} />)}
+      {birds.map(([x, y], i) => <circle key={i} cx={x} cy={y + 22 + (i % 3) * 9} r="2.4" fill="currentColor" stroke="none" />)}
+      <path d="M0 268q50 -16 100 0t100 0V300H0z" fill="currentColor" stroke="none" opacity=".35" />
+    </g>
+  }
+  if (num === 106) {
+    return <g fill="none" stroke="currentColor" strokeWidth="2.2">
+      <rect x="78" y="176" width="44" height="46" fill="currentColor" stroke="none" />
+      <path d="M100 176C98 160 62 164 52 146" strokeDasharray="1 8" strokeLinecap="round" strokeWidth="4" />
+      <path d="M100 222C104 250 164 250 150 300" strokeDasharray="1 8" strokeLinecap="round" strokeWidth="4" />
+      <g transform="translate(-8 26)"><circle cx="52" cy="104" r="13" /><path d="M52 84v-8M52 132v-8M32 104h-8M80 104h-8M38 90l-6 -6M66 90l6 -6M38 118l-6 6M66 118l6 6" /></g>
+      <path d="M0 246q46 -20 92 0M108 200q46 -18 92 0" opacity=".45" />
+    </g>
+  }
+  if (num === 12) {
+    const stars = [[28, 112], [56, 100], [44, 136], [22, 158], [76, 126], [60, 164], [172, 112], [150, 134], [178, 146], [136, 166], [166, 178]] as const
+    return <g fill="currentColor">
+      {stars.map(([x, y], i) => <path key={i} opacity={0.6 + (i % 3) * 0.2} d={`M${x} ${y - 6}l1.8 4.2L${x + 6} ${y}l-4.2 1.8L${x} ${y + 6}l-1.8 -4.2L${x - 6} ${y}l4.2 -1.8z`} />)}
+      <circle cx="104" cy="112" r="13" /><path d="M118 146a15 15 0 1 0 0 24a18 18 0 0 1 0 -24z" />
+      <ellipse cx="100" cy="226" rx="54" ry="15" fill="none" stroke="currentColor" strokeWidth="2" />
+      <ellipse cx="100" cy="226" rx="42" ry="10" opacity=".9" />
+      <path d="M46 226v74M154 226v74M46 250q54 24 108 0M46 276q54 24 108 0" fill="none" stroke="currentColor" strokeWidth="2" opacity=".6" />
     </g>
   }
   return <g fill="none" stroke="currentColor" strokeWidth="1.8">
