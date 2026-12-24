@@ -82,6 +82,7 @@ a { color: var(--green); text-underline-offset: .2em; }
 .cover-49 { --cover: #e3b95b; color: #45320a; }
 .cover-12 { --cover: #2d2a5c; color: #d6d2f5; }
 .cover-17 { --cover: #123b4f; color: #f0dca4; }
+.cover-18 { --cover: #4a2b3d; color: #f3d9a8; }
 .cover-105 { --cover: #8d3b26; color: #f6d3c4; }
 .cover-106 { --cover: #c9b48a; color: #40331a; }
 .cover-48 { --cover: #1d4560; color: #bcdcec; }
@@ -94,6 +95,7 @@ a { color: var(--green); text-underline-offset: .2em; }
 .hero-49 { background: #6d4c0c; }
 .hero-12 { background: #45418a; }
 .hero-17 { background: #1c5670; }
+.hero-18 { background: #6b3f58; }
 .hero-105 { background: #7a3220; }
 .hero-106 { background: #665329; }
 .hero-48 { background: #2b5f80; }

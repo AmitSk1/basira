@@ -16,7 +16,7 @@ const enc = new Map(load(encPath).flatMap((s) => s.verses.map((v) => [`${s.id}:$
 // 12:50: המילה ״אשר״ (נקבה רבות) נכתבת בלמ״ד אחת או בשתיים, לפי המהדורה
 const skeleton = (t) => t.replace(/[^\u0621-\u064a]/g, '').replace(/لليل/g, 'ليل').replace(/[اأإآءؤئويىـ]/g, '').replace('نسةللتقطعن', 'نسةلتقطعن')
 
-const LENGTHS = { 1: 7, 12: 111, 17: 111, 48: 29, 49: 18, 105: 5, 106: 4 }
+const LENGTHS = { 1: 7, 12: 111, 17: 111, 18: 110, 48: 29, 49: 18, 105: 5, 106: 4 }
 const out = {}
 for (const [s, n] of Object.entries(LENGTHS)) {
   if (uth.has(`${s}:${n + 1}`)) throw new Error(`surah ${s} is longer than ${n}`)
