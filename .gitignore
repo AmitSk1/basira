@@ -1,0 +1,7 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+.playwright-cli/
+.claude/settings.local.json
+.impeccable/

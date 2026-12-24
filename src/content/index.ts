@@ -1,0 +1,37 @@
+import arabic from './arabic.json' with { type: 'json' }
+import { surah1 } from './surah1'
+import { surah48 } from './surah48'
+import { surah49 } from './surah49'
+import type { Question, Surah, Unit, VerseId, Word } from './types'
+
+/** גבול הפיילוט: שלוש סורות בלבד, לפי סדר הלימוד המוצע. הרחבה רק באישור מפורש. */
+export const surahs: Surah[] = [surah1, surah49, surah48]
+
+export const surahByNum = new Map<number, Surah>(surahs.map((s) => [s.num, s]))
+export const arabicOf = (id: VerseId): string => (arabic as Record<string, string>)[id] ?? ''
+
+export function parseVerse(id: VerseId) {
+  const [s, v] = id.split(':').map(Number) as [number, number]
+  return { s, v }
+}
+
+export function unitOfVerse(id: VerseId): { surah: Surah; unit: Unit; index: number } | undefined {
+  const { s, v } = parseVerse(id)
+  const surah = surahByNum.get(s)
+  const index = surah?.units.findIndex((u) => v >= u.from && v <= u.to) ?? -1
+  const unit = surah?.units[index]
+  return surah && unit ? { surah, unit, index } : undefined
+}
+
+export interface WordEntry { word: Word; surah: Surah; unit: Unit; index: number }
+export const wordById = new Map<string, WordEntry>(
+  surahs.flatMap((surah) => surah.units.flatMap((unit, index) => unit.words.map((word) => [word.id, { word, surah, unit, index }] as const))),
+)
+
+export interface QuestionEntry { question: Question; surah: Surah; kind: 'practice' | 'exam'; unitIndex: number }
+export const questionById = new Map<string, QuestionEntry>(
+  surahs.flatMap((surah) => [
+    ...surah.units.flatMap((u, unitIndex) => u.practice.map((question) => [question.id, { question, surah, kind: 'practice' as const, unitIndex }] as const)),
+    ...surah.exam.map((question) => [question.id, { question, surah, kind: 'exam' as const, unitIndex: -1 }] as const),
+  ]),
+)
