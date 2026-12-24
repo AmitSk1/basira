@@ -39,6 +39,17 @@ function Art({ num }: { num: Surah['num'] }) {
       <path d="M0 246q46 -20 92 0M108 200q46 -18 92 0" opacity=".45" />
     </g>
   }
+  if (num === 19) {
+    const fronds = [[-62, 6], [-54, -22], [-30, -44], [30, -44], [54, -22], [62, 6]] as const
+    return <g fill="none" stroke="currentColor" strokeWidth="2">
+      <circle cx="100" cy="160" r="52" fill="currentColor" stroke="none" opacity=".13" />
+      <path d="M94 254q8-46 2-92h9q5 46 1 92z" fill="currentColor" stroke="none" />
+      {fronds.map(([x, y]) => <path key={x} strokeWidth="7" strokeLinecap="round" d={`M100 162q${x * 0.55} ${y - 16} ${x} ${y + 12}`} />)}
+      {([[88, 172], [93, 180], [87, 186], [113, 172], [108, 180], [114, 186]] as const).map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r="4" fill="currentColor" stroke="none" />)}
+      <path d="M0 254h200" opacity=".5" />
+      <path d="M60 266q20-8 40 0t40 0M36 278q22-8 44 0t44 0 44 0M70 290q18-8 36 0t36 0" strokeLinecap="round" />
+    </g>
+  }
   if (num === 18) {
     return <g fill="none" stroke="currentColor" strokeWidth="2">
       <path d="M0 300V214L34 158l22 18 40-64 38 50 20-14 46 72v74z" fill="currentColor" stroke="none" opacity=".28" />
