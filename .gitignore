@@ -1,0 +1,6 @@
+# Design and browser tools: local state (browser output may contain credentials)
+.playwright-cli/
+.claude/settings.local.json
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+__pycache__/
