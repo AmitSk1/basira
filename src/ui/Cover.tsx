@@ -39,6 +39,21 @@ function Art({ num }: { num: Surah['num'] }) {
       <path d="M0 246q46 -20 92 0M108 200q46 -18 92 0" opacity=".45" />
     </g>
   }
+  if (num === 34) {
+    // סכר אבן עם פרצה, המים שוטפים דרכה, ועץ בכל צד: שני הגנים של שבא
+    return <g>
+      <path d="M0 158H84V204H0ZM116 158H200V204H116Z" fill="currentColor" />
+      <g stroke="var(--cover)" strokeWidth="2">
+        <path d="M0 173H84M0 188H84M116 173H200M116 188H200M22 158V173M58 158V173M38 173V188M22 188V204M58 188V204M138 158V173M174 158V173M156 173V188M138 188V204M174 188V204" />
+      </g>
+      <g fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+        <path d="M0 146q12 -7 24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0" />
+        <path d="M92 158C92 214 66 236 40 300M100 158V300M108 158C108 214 134 236 160 300" />
+        <path d="M32 282V244M168 282V244" strokeWidth="4" />
+      </g>
+      <circle cx="32" cy="236" r="16" fill="currentColor" /><circle cx="168" cy="236" r="16" fill="currentColor" />
+    </g>
+  }
   if (num === 33) {
     // בתי העיר בתוך תעלה, ואוהלי המחנות מסביב נוטים ברוח
     return <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
