@@ -39,6 +39,16 @@ function Art({ num }: { num: Surah['num'] }) {
       <path d="M0 246q46 -20 92 0M108 200q46 -18 92 0" opacity=".45" />
     </g>
   }
+  if (num === 32) {
+    // קשתות שיורדות עד הקרקע, זו אחר זו, וסהר מעליהן: השתחוויה בלילה
+    return <g fill="none" stroke="currentColor" strokeLinecap="round">
+      <path d="M150 126a18 18 0 1 0 12 30a15 15 0 0 1 -12 -30Z" fill="currentColor" stroke="none" />
+      <path d="M20 256H180" strokeWidth="3" />
+      <path d="M32 256C36 196 84 176 104 210S130 254 150 254" strokeWidth="6" />
+      <path d="M32 256C30 180 88 146 118 192S146 252 166 254" strokeWidth="2" opacity="0.55" />
+      <path d="M32 256C22 162 92 116 134 176S164 250 178 254" strokeWidth="1.5" opacity="0.3" />
+    </g>
+  }
   if (num === 31) {
     // גרעין חרדל בתוך סלע: שכבות אבן, ובמרכזן נקודה אחת
     return <g fill="none" stroke="currentColor" strokeLinejoin="round">

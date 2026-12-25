@@ -687,6 +687,22 @@ export const sources: Source[] = [
     about: 'עיתון סעודי הקרוב לשלטון.' },
   { id: 'rainpray', title: 'המזרח התיכון מתפלל לגשם', publisher: 'יורוניוז בערבית', date: '14 בנובמבר 2025', checked: true, url: 'https://arabic.euronews.com/2025/11/14/the-middle-east-is-praying-for-rain-what-do-the-prayers-for-rain-reveal-about-the-reg',
     about: 'כתבה על תפילות הגשם ועל הבצורת.' },
+  { id: 'tafsir3201', title: 'אבן כת׳יר על 32:1', publisher: 'Quran.com', checked: true, url: 'https://quran.com/32:1/tafsirs/en-tafisr-ibn-kathir',
+    about: 'על הקריאה בשחר של יום שישי ולפני השינה.' },
+  { id: 'tafsir3211', title: 'אבן כת׳יר על 32:11', publisher: 'Quran.com', checked: true, url: 'https://quran.com/32:11/tafsirs/en-tafisr-ibn-kathir',
+    about: 'על מלאך המוות ועל שמו.' },
+  { id: 'tafsir3216', title: 'אבן כת׳יר על 32:16', publisher: 'Quran.com', checked: true, url: 'https://quran.com/32:16/tafsirs/en-tafisr-ibn-kathir',
+    about: 'על תפילת הלילה ועל השכר הנסתר.' },
+  { id: 'tafsir3223', title: 'אבן כת׳יר על 32:23', publisher: 'Quran.com', checked: true, url: 'https://quran.com/32:23/tafsirs/en-tafisr-ibn-kathir',
+    about: 'על הפגישה עם משה ועל המנהיגים.' },
+  { id: 'hyphensujood', title: 'השתחוויה במונדיאל', publisher: 'Hyphen', date: '24 ביוני 2026', checked: true, url: 'https://hyphenonline.com/2026/06/24/sujood-world-cup-yamal-salah-muslim-footballers/',
+    about: 'אתר חדשות על מוסלמים באירופה.' },
+  { id: 'wellhell', title: '״הבאר לגיהינום״', publisher: 'ויקיפדיה', checked: true, url: 'https://en.wikipedia.org/wiki/Well_to_Hell',
+    about: 'נקודת פתיחה. מסכם את התחקירים על ההקלטה.' },
+  { id: 'mtafsirhell', title: 'דיון על ״צרחות אנשי האש״', publisher: 'פורום Mtafsir, בערבית', date: '29 באפריל 2007', checked: true, url: 'https://mtafsir.net/threads/%D8%B5%D8%B1%D8%A7%D8%AE-%D8%A7%D9%87%D9%84-%D8%A7%D9%84%D9%86%D8%A7%D8%B1-%D9%81%D9%8A-%D8%A7%D9%84%D8%A8%D8%B1%D8%B2%D8%AE.11499/latest',
+    about: 'פורום של חוקרי פרשנות. דברי גולשים, ולא פסיקה.' },
+  { id: 'gerd2610', title: 'מצרים, אתיופיה והסכר', publisher: 'allAfrica', date: '27 באוקטובר 2026', checked: true, url: 'https://allafrica.com/stories/202610270079.html',
+    about: 'אתר שמאגד ידיעות מאפריקה.' },
 ]
 
 export const sourceById = new Map(sources.map((s) => [s.id, s]))
