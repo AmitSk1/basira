@@ -39,6 +39,18 @@ function Art({ num }: { num: Surah['num'] }) {
       <path d="M0 246q46 -20 92 0M108 200q46 -18 92 0" opacity=".45" />
     </g>
   }
+  if (num === 24) {
+    return <g fill="none" stroke="currentColor" strokeWidth="2.5">
+      <circle cx="100" cy="206" r="62" fill="currentColor" stroke="none" opacity="0.08" />
+      <circle cx="100" cy="206" r="44" fill="currentColor" stroke="none" opacity="0.12" />
+      <circle cx="100" cy="206" r="27" fill="currentColor" stroke="none" opacity="0.2" />
+      <path d="M28 300V190q0-52 72-90 72 38 72 90v110" />
+      <path d="M40 300V194q0-44 60-78 60 34 60 78v106" opacity="0.45" />
+      <path d="M100 116v44M100 146l-22 32M100 146l22 32" strokeWidth="1.5" />
+      <path d="M74 172h52l-12 20q24 10 20 32-6 18-24 20v8h-20v-8q-18-2-24-20-4-22 20-32z" fill="currentColor" stroke="none" />
+      <path d="M100 196q12 15 0 32-12-17 0-32z" fill="var(--cover)" stroke="none" />
+    </g>
+  }
   if (num === 23) {
     return <g fill="none" stroke="currentColor" strokeWidth="2.5">
       <path d="M64 214a36 36 0 0 1 72 0" opacity="0.90" />
