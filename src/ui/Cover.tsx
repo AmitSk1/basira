@@ -39,6 +39,15 @@ function Art({ num }: { num: Surah['num'] }) {
       <path d="M0 246q46 -20 92 0M108 200q46 -18 92 0" opacity=".45" />
     </g>
   }
+  if (num === 31) {
+    // גרעין חרדל בתוך סלע: שכבות אבן, ובמרכזן נקודה אחת
+    return <g fill="none" stroke="currentColor" strokeLinejoin="round">
+      <path d="M40 262L22 206L50 142L104 116L158 138L180 200L160 262Z" fill="currentColor" fillOpacity="0.1" strokeWidth="2.5" />
+      <path d="M58 246L44 206L64 160L104 138L142 156L158 202L144 246Z" strokeWidth="1.5" opacity="0.6" />
+      <path d="M78 230L68 204L80 176L104 162L126 174L136 202L126 230Z" strokeWidth="1.5" opacity="0.45" />
+      <circle cx="102" cy="202" r="7" fill="currentColor" stroke="none" />
+    </g>
+  }
   if (num === 30) {
     // גלגל הכוח: שני כתרים זהים, האחד זקוף והשני הפוך, ואופק ביניהם
     const crown = 'M66 164L58 118L82 138L100 102L118 138L142 118L134 164Z'
