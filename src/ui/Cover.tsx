@@ -39,6 +39,17 @@ function Art({ num }: { num: Surah['num'] }) {
       <path d="M0 246q46 -20 92 0M108 200q46 -18 92 0" opacity=".45" />
     </g>
   }
+  if (num === 35) {
+    // הר מפוספס בלבן ובשחור, ומעליו ענן שמוריד גשם
+    return <g>
+      <path d="M0 300L92 172L200 300Z" fill="currentColor" />
+      <g stroke="#f4ead6" strokeWidth="7" fill="none">
+        <path d="M69 210L88 219L107 206L122 214" /><path d="M46 243L74 254L104 240L149 247" stroke="#c4553b" /><path d="M20 279L62 288L112 273L178 281" />
+      </g>
+      <path d="M58 146a16 16 0 0 1 4 -32a24 24 0 0 1 45 -5a19 19 0 0 1 32 13a12 12 0 0 1 -3 24Z" fill="#f4ead6" />
+      <path d="M70 156l-5 13M90 156l-5 13M110 156l-5 13M130 156l-5 13" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+    </g>
+  }
   if (num === 34) {
     // סכר אבן עם פרצה, המים שוטפים דרכה, ועץ בכל צד: שני הגנים של שבא
     return <g>
