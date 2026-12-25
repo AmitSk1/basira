@@ -39,6 +39,20 @@ function Art({ num }: { num: Surah['num'] }) {
       <path d="M0 246q46 -20 92 0M108 200q46 -18 92 0" opacity=".45" />
     </g>
   }
+  if (num === 39) {
+    // חבורות מתקרבות אל שני שערים
+    const crowd = [[0, 0], [11, 5], [22, 0], [5, 14], [17, 15], [28, 12]] as const
+    return <g fill="currentColor">
+      <path d="M40 186v-48a20 20 0 0 1 40 0v48z" />
+      <path d="M121.5 184.500v-46.500a18.500 18.500 0 0 1 37 0v46.500z" fill="none" stroke="currentColor" strokeWidth="3" />
+      {[0, 1, 2].flatMap((g) => crowd.map(([x, y], i) => (
+        <g key={`${g}-${i}`} opacity={1 - g * 0.25}>
+          <circle cx={46 + x} cy={204 + g * 28 + y} r="3.200" />
+          <circle cx={126 + x} cy={204 + g * 28 + y} r="3.200" />
+        </g>
+      )))}
+    </g>
+  }
   if (num === 38) {
     // תשעים ותשע כבשים, ומתחתיהן אחת
     return <g fill="currentColor">
