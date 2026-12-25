@@ -39,6 +39,17 @@ function Art({ num }: { num: Surah['num'] }) {
       <path d="M0 246q46 -20 92 0M108 200q46 -18 92 0" opacity=".45" />
     </g>
   }
+  if (num === 33) {
+    // בתי העיר בתוך תעלה, ואוהלי המחנות מסביב נוטים ברוח
+    return <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+      <ellipse cx="100" cy="196" rx="50" ry="40" strokeWidth="9" />
+      <path d="M78 212V194H92V184H108V198H122V212Z" fill="currentColor" stroke="none" />
+      <g strokeWidth="2.5">
+        <path d="M22 138l14-24 8 24ZM64 126l14-24 8 24ZM112 126l14-24 8 24ZM154 138l14-24 8 24Z" />
+        <path d="M10 206l14-24 8 24ZM166 206l14-24 8 24ZM24 268l14-24 8 24ZM68 280l14-24 8 24ZM112 280l14-24 8 24ZM154 268l14-24 8 24Z" />
+      </g>
+    </g>
+  }
   if (num === 32) {
     // קשתות שיורדות עד הקרקע, זו אחר זו, וסהר מעליהן: השתחוויה בלילה
     return <g fill="none" stroke="currentColor" strokeLinecap="round">
