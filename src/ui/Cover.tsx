@@ -39,6 +39,16 @@ function Art({ num }: { num: Surah['num'] }) {
       <path d="M0 246q46 -20 92 0M108 200q46 -18 92 0" opacity=".45" />
     </g>
   }
+  if (num === 46) {
+    // גבעות חול, ומעליהן ענן כהה שמתקרב
+    return <g fill="currentColor">
+      <path opacity="0.9" d="M38 150 C38 132 62 128 70 138 C76 118 108 116 116 134 C128 120 158 126 158 146 C172 148 172 166 156 166 H48 C30 166 28 152 38 150 Z" />
+      {[60, 84, 108, 132].map((x) => <path key={x} d={`M${x} 178 l-12 22`} fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" opacity="0.5" />)}
+      <path opacity="0.3" d="M0 238 C40 206 70 210 104 232 C136 212 168 208 200 226 V300 H0 Z" />
+      <path opacity="0.5" d="M0 262 C48 232 88 240 120 262 C150 246 176 244 200 254 V300 H0 Z" />
+      <path opacity="0.85" d="M0 286 C60 258 124 268 200 284 V300 H0 Z" />
+    </g>
+  }
   if (num === 45) {
     // ספר פתוח למעלה, ומולו שורות של כורעים על ברכיהם
     return <g fill="currentColor">
