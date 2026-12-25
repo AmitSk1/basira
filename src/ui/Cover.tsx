@@ -39,6 +39,21 @@ function Art({ num }: { num: Surah['num'] }) {
       <path d="M0 246q46 -20 92 0M108 200q46 -18 92 0" opacity=".45" />
     </g>
   }
+  if (num === 40) {
+    // ישיבה שלמה יושבת ושותקת, ואחד קם
+    return <g fill="currentColor">
+      {Array.from({ length: 15 }, (_, i) => {
+        const up = i === 8
+        const [x, y] = [32 + (i % 5) * 34, 132 + Math.floor(i / 5) * 54]
+        return (
+          <g key={i} opacity={up ? 1 : 0.3} transform={`translate(${x} ${y - (up ? 14 : 0)})`}>
+            <circle r="8" />
+            <path d={up ? 'M-12 39v-15a12 12 0 0 1 24 0v15z' : 'M-12 25v-1a12 12 0 0 1 24 0v1z'} />
+          </g>
+        )
+      })}
+    </g>
+  }
   if (num === 39) {
     // חבורות מתקרבות אל שני שערים
     const crowd = [[0, 0], [11, 5], [22, 0], [5, 14], [17, 15], [28, 12]] as const
