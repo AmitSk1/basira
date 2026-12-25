@@ -39,6 +39,19 @@ function Art({ num }: { num: Surah['num'] }) {
       <path d="M0 246q46 -20 92 0M108 200q46 -18 92 0" opacity=".45" />
     </g>
   }
+  if (num === 37) {
+    // מלאכים ערוכים שורות שורות, ככנפיים מקופלות, וכוכב אש שחוצה מעליהם
+    return <g fill="currentColor">
+      <path d="M176 100L74 138L80 144Z" opacity=".55" /><circle cx="74" cy="142" r="7" />
+      {[0, 1, 2].map((row) => [0, 1, 2, 3, 4].map((i) => (
+        <path key={`${row}-${i}`} opacity={1 - row * 0.28}
+          d={`M${28 + i * 36} ${274 - row * 38}c-13 -7 -13 -22 0 -34c13 12 13 27 0 34Z`} />
+      )))}
+      <g fill="none" stroke="var(--cover)" strokeWidth="2">
+        {[0, 1, 2].map((row) => [0, 1, 2, 3, 4].map((i) => <path key={`${row}-${i}`} d={`M${28 + i * 36} ${274 - row * 38}v-24`} />))}
+      </g>
+    </g>
+  }
   if (num === 36) {
     // סהר דק שהוא גם גבעול של תמרים, ומתחתיו דרך ארוכה ואדם שרץ אל העיר
     return <g>
