@@ -39,6 +39,17 @@ function Art({ num }: { num: Surah['num'] }) {
       <path d="M0 246q46 -20 92 0M108 200q46 -18 92 0" opacity=".45" />
     </g>
   }
+  if (num === 47) {
+    // גן של ארבעה חלקים, וארבעה נהרות שיוצאים מבריכה אחת
+    return <g stroke="currentColor" fill="none" strokeWidth="4">
+      <rect x="34" y="138" width="132" height="132" rx="4" />
+      <path strokeWidth="9" d="M100 142 V186 M100 222 V266 M38 204 H82 M118 204 H162" />
+      <circle cx="100" cy="204" r="17" fill="currentColor" stroke="none" />
+      {[[66, 170], [134, 170], [66, 238], [134, 238]].map(([x, y]) => <g key={`${x}-${y}`} fill="currentColor" stroke="none" opacity="0.75">
+        {[0, 60, 120, 180, 240, 300].map((a) => <ellipse key={a} cx={x} cy={y! - 9} rx="4.5" ry="8" transform={`rotate(${a} ${x} ${y})`} />)}
+      </g>)}
+    </g>
+  }
   if (num === 46) {
     // גבעות חול, ומעליהן ענן כהה שמתקרב
     return <g fill="currentColor">
