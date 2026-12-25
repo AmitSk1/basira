@@ -39,6 +39,18 @@ function Art({ num }: { num: Surah['num'] }) {
       <path d="M0 246q46 -20 92 0M108 200q46 -18 92 0" opacity=".45" />
     </g>
   }
+  if (num === 26) {
+    // שמונה בתים, ופזמון קבוע בסוף כל אחד
+    const verses = [46, 118, 92, 70, 104, 58, 84, 110]
+    return <g fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round">
+      {verses.map((width, row) => (
+        <g key={row}>
+          <path d={`M${184 - width} ${122 + row * 23}H184`} opacity="0.55" />
+          <circle cx="24" cy={122 + row * 23} r="6" fill="currentColor" stroke="none" />
+        </g>
+      ))}
+    </g>
+  }
   if (num === 25) {
     return <g fill="none" stroke="currentColor" strokeWidth="2.5">
       {[0, 1, 2, 3, 4, 5, 6].map((row) => (
