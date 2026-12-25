@@ -39,6 +39,19 @@ function Art({ num }: { num: Surah['num'] }) {
       <path d="M0 246q46 -20 92 0M108 200q46 -18 92 0" opacity=".45" />
     </g>
   }
+  if (num === 30) {
+    // גלגל הכוח: שני כתרים זהים, האחד זקוף והשני הפוך, ואופק ביניהם
+    const crown = 'M66 164L58 118L82 138L100 102L118 138L142 118L134 164Z'
+    return <g fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round">
+      <path d={crown} fill="currentColor" />
+      <path d="M68 174H132" />
+      <path d="M24 192H176" strokeWidth="1.5" opacity="0.7" />
+      <g transform="translate(0 384) scale(1 -1)">
+        <path d={crown} strokeDasharray="5 7" />
+        <path d="M68 174H132" strokeDasharray="5 7" />
+      </g>
+    </g>
+  }
   if (num === 29) {
     // קור עכביש בפינת הכריכה, ועכביש קטן תלוי ממנו
     const spokes = [0, 18, 36, 54, 72, 90].map((deg) => (deg * Math.PI) / 180)
