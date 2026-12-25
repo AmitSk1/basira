@@ -39,6 +39,18 @@ function Art({ num }: { num: Surah['num'] }) {
       <path d="M0 246q46 -20 92 0M108 200q46 -18 92 0" opacity=".45" />
     </g>
   }
+  if (num === 41) {
+    // קול שמתפשט, ומחיצה באמצע
+    return <g fill="none" stroke="currentColor" strokeLinecap="round">
+      {[26, 48, 70, 92, 114, 136, 158].map((d, i) => {
+        const past = d > 80
+        const h = d * 0.62
+        return <path key={d} d={`M${176 - d * 0.78} ${190 - h}A${d} ${d} 0 0 0 ${176 - d * 0.78} ${190 + h}`} strokeWidth={past ? 2 : 6} opacity={past ? 0.6 - i * 0.05 : 1} />
+      })}
+      <circle cx="176" cy="190" r="7" fill="currentColor" stroke="none" />
+      <path d="M100 112v156" strokeWidth="12" />
+    </g>
+  }
   if (num === 40) {
     // ישיבה שלמה יושבת ושותקת, ואחד קם
     return <g fill="currentColor">
