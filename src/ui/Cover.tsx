@@ -39,6 +39,22 @@ function Art({ num }: { num: Surah['num'] }) {
       <path d="M0 246q46 -20 92 0M108 200q46 -18 92 0" opacity=".45" />
     </g>
   }
+  if (num === 36) {
+    // סהר דק שהוא גם גבעול של תמרים, ומתחתיו דרך ארוכה ואדם שרץ אל העיר
+    return <g>
+      <path d="M128 112A44 44 0 1 0 128 188A36 36 0 1 1 128 112Z" fill="currentColor" />
+      <g stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+        <path d="M66 137l-14 -4M62 150h-15M66 164l-14 5M74 176l-11 9" />
+      </g>
+      <g fill="currentColor"><ellipse cx="47" cy="131" rx="6" ry="4" /><ellipse cx="41" cy="150" rx="6" ry="4" /><ellipse cx="47" cy="171" rx="6" ry="4" /><ellipse cx="59" cy="188" rx="6" ry="4" /></g>
+      <path d="M0 266H200V300H0Z" fill="currentColor" opacity=".22" />
+      <path d="M0 266V244H16V232H34V250H46V266Z" fill="currentColor" />
+      <g fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M150 236L144 250L132 257M144 250L156 257L166 252M149 239L137 243M149 239L160 246" />
+      </g>
+      <circle cx="150" cy="228" r="5" fill="currentColor" />
+    </g>
+  }
   if (num === 35) {
     // הר מפוספס בלבן ובשחור, ומעליו ענן שמוריד גשם
     return <g>
