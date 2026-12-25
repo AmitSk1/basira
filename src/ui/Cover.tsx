@@ -39,6 +39,18 @@ function Art({ num }: { num: Surah['num'] }) {
       <path d="M0 246q46 -20 92 0M108 200q46 -18 92 0" opacity=".45" />
     </g>
   }
+  if (num === 28) {
+    // תיבה קטנה על נהר שמתפתל בין קני סוף
+    return <g fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+      {[176, 196, 216, 236, 256, 276].map((y, index) => (
+        <path key={y} d={`M-10 ${y}q26 -11 52 0t52 0 52 0 52 0 52 0`} opacity={0.28 + index * 0.1} />
+      ))}
+      <path d="M70 184q30 30 60 0z" fill="currentColor" stroke="none" />
+      <path d="M78 183q22 -30 44 0" />
+      <path d="M22 300V206M34 300V226M178 300V212M166 300V234" />
+      <path d="M22 206v-22M34 226v-18M178 212v-22M166 234v-18" strokeWidth="7" />
+    </g>
+  }
   if (num === 27) {
     // שיירת נמלים קטנה מול צל ענק של רגל
     const trail = [[26, 268], [52, 262], [78, 266], [104, 274], [130, 278], [156, 272], [180, 262]]
