@@ -17,7 +17,7 @@ test.beforeEach(({ page }) => { page.on('pageerror', (e) => { throw e }) })
 test('בית: הסורות בסדר הלימוד והתחלת לימוד', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
-  await expect(page.locator('.shelf li strong')).toHaveText(['אל־פאתחה', 'אל־פיל', 'קוריש', 'יוסף', 'אל־אסראא', 'אל־כהף', 'מרים', 'טא־הא', 'הנביאים', 'אל־חוג׳וראת', 'אל־פתח'])
+  await expect(page.locator('.shelf li strong')).toHaveText(['אל־פאתחה', 'אל־פיל', 'קוריש', 'יוסף', 'אל־אסראא', 'אל־כהף', 'מרים', 'טא־הא', 'הנביאים', 'אל־חג׳', 'אל־חוג׳וראת', 'אל־פתח'])
   await page.getByRole('button', { name: 'להתחיל בסורת הפתיחה' }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('אל־פאתחה')
   await page.getByRole('button', { name: /הלאה/ }).click()
@@ -131,7 +131,7 @@ test('כל העמודים: בלי גלילה לצדדים, ובלי בעיות �
     await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true }))
     await noSideScroll(page)
     // סריקה מלאה לדוגמה אחת מכל סוג עמוד
-    if (/^(|me|about|s49-(intro|2|exam)|s48-(1|6|analyst|ending)|s12-ending|s17-(1|ending|analyst)|s18-(3|ending|analyst)|s19-(4|ending|analyst)|s20-(3|ending|analyst)|s21-(6|ending|analyst)|s105-1)$/.test(p)) for (const scheme of ['light', 'dark'] as const) {
+    if (/^(|me|about|s49-(intro|2|exam)|s48-(1|6|analyst|ending)|s12-ending|s17-(1|ending|analyst)|s18-(3|ending|analyst)|s19-(4|ending|analyst)|s20-(3|ending|analyst)|s21-(6|ending|analyst)|s22-(4|ending|analyst)|s105-1)$/.test(p)) for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme })
       const { violations } = await new AxeBuilder({ page }).analyze()
       expect(violations.map((v) => `${p} ${scheme} ${v.id}: ${v.nodes[0]?.html} ${v.nodes[0]?.failureSummary}`)).toEqual([])
@@ -142,6 +142,8 @@ test('כל העמודים: בלי גלילה לצדדים, ובלי בעיות �
 test('חלונית: ניגודיות, גבולות ולחצנים בגודל מגע', async ({ page }) => {
   await goTo(page, 's48-1')
   await page.locator('.ref-n').first().click()
+  // measure where the panel rests, not a frame of its opening slide
+  await page.getByRole('dialog').evaluate((el) => Promise.all(el.getAnimations().map((x) => x.finished)))
   const box = (await page.getByRole('dialog').boundingBox())!
   const view = page.viewportSize()!
   expect(box.x).toBeGreaterThanOrEqual(0)
