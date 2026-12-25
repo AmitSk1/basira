@@ -39,6 +39,15 @@ function Art({ num }: { num: Surah['num'] }) {
       <path d="M0 246q46 -20 92 0M108 200q46 -18 92 0" opacity=".45" />
     </g>
   }
+  if (num === 38) {
+    // תשעים ותשע כבשים, ומתחתיהן אחת
+    return <g fill="currentColor">
+      {Array.from({ length: 99 }, (_, i) => (
+        <circle key={i} cx={25 + (i % 11) * 15} cy={112 + Math.floor(i / 11) * 14} r="4" opacity=".55" />
+      ))}
+      <circle cx="100" cy="263" r="11" />
+    </g>
+  }
   if (num === 37) {
     // מלאכים ערוכים שורות שורות, ככנפיים מקופלות, וכוכב אש שחוצה מעליהם
     return <g fill="currentColor">
