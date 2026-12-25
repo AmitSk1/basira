@@ -15,12 +15,13 @@ import { surah25 } from './surah25'
 import { surah26 } from './surah26'
 import { surah27 } from './surah27'
 import { surah28 } from './surah28'
+import { surah29 } from './surah29'
 import { surah48 } from './surah48'
 import { surah49 } from './surah49'
 import type { Question, Surah, Unit, VerseId, Word } from './types'
 
 /** לפי סדר הלימוד המוצע: תפילת הפתיחה, מכה שלפני האסלאם, סיפור יוסף, המסע לירושלים, ואז הקהילה במדינה. */
-export const surahs: Surah[] = [surah1, surah105, surah106, surah12, surah17, surah18, surah19, surah20, surah21, surah22, surah23, surah24, surah25, surah26, surah27, surah28, surah49, surah48]
+export const surahs: Surah[] = [surah1, surah105, surah106, surah12, surah17, surah18, surah19, surah20, surah21, surah22, surah23, surah24, surah25, surah26, surah27, surah28, surah29, surah49, surah48]
 
 export const surahByNum = new Map<number, Surah>(surahs.map((s) => [s.num, s]))
 export const arabicOf = (id: VerseId): string => (arabic as Record<string, string>)[id] ?? ''

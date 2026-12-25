@@ -39,6 +39,23 @@ function Art({ num }: { num: Surah['num'] }) {
       <path d="M0 246q46 -20 92 0M108 200q46 -18 92 0" opacity=".45" />
     </g>
   }
+  if (num === 29) {
+    // קור עכביש בפינת הכריכה, ועכביש קטן תלוי ממנו
+    const spokes = [0, 18, 36, 54, 72, 90].map((deg) => (deg * Math.PI) / 180)
+    const at = (radius: number, angle: number) => `${(200 - Math.cos(angle) * radius).toFixed(1)} ${(300 - Math.sin(angle) * radius).toFixed(1)}`
+    return <g fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+      {spokes.map((angle) => <path key={angle} d={`M200 300L${at(178, angle)}`} opacity="0.7" />)}
+      {[36, 66, 96, 126, 156].map((radius) => (
+        <path key={radius} opacity="0.55" d={spokes.slice(1).map((angle) => (
+          `M${at(radius, angle - Math.PI / 10)}Q${at(radius * 0.9, angle - Math.PI / 20)} ${at(radius, angle)}`
+        )).join('')} />
+      ))}
+      <path d="M58 128V214" />
+      <circle cx="58" cy="224" r="8" fill="currentColor" />
+      <circle cx="58" cy="236" r="4.5" fill="currentColor" />
+      <path d="M52 220q-12 -8 -16 2M51 225q-14 -2 -17 9M53 230q-10 4 -10 14M64 220q12 -8 16 2M65 225q14 -2 17 9M63 230q10 4 10 14" strokeWidth="2" />
+    </g>
+  }
   if (num === 28) {
     // תיבה קטנה על נהר שמתפתל בין קני סוף
     return <g fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
