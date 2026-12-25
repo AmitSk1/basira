@@ -39,6 +39,21 @@ function Art({ num }: { num: Surah['num'] }) {
       <path d="M0 246q46 -20 92 0M108 200q46 -18 92 0" opacity=".45" />
     </g>
   }
+  if (num === 27) {
+    // שיירת נמלים קטנה מול צל ענק של רגל
+    const trail = [[26, 268], [52, 262], [78, 266], [104, 274], [130, 278], [156, 272], [180, 262]]
+    return <g fill="currentColor">
+      <path d="M0 104h200v62q-34 34-100 34T0 166z" opacity="0.18" />
+      {trail.map(([x, y], index) => (
+        <g key={x} transform={`translate(${x} ${y}) rotate(${[-10, 6, 14, 10, -6, -18, -22][index]})`}>
+          <ellipse cx="-7" rx="5.5" ry="4" />
+          <circle r="2.6" />
+          <circle cx="6" r="3.4" />
+          <path d="M-3 0l-4 8M0 0v8M3 0l4 8M8-2l4-5" fill="none" stroke="currentColor" strokeWidth="1.3" />
+        </g>
+      ))}
+    </g>
+  }
   if (num === 26) {
     // שמונה בתים, ופזמון קבוע בסוף כל אחד
     const verses = [46, 118, 92, 70, 104, 58, 84, 110]
