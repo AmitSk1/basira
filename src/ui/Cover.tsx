@@ -39,6 +39,19 @@ function Art({ num }: { num: Surah['num'] }) {
       <path d="M0 246q46 -20 92 0M108 200q46 -18 92 0" opacity=".45" />
     </g>
   }
+  if (num === 43) {
+    // ענק של עיגולי זהב, ואחד מהם חסר
+    return <g fill="currentColor">
+      {[52, 78].flatMap((radius, row) => Array.from({ length: 7 + row * 4 }, (_, i) => {
+        const a = (Math.PI * i) / (6 + row * 4)
+        const [x, y] = [100 - radius * Math.cos(a), 118 + radius * 1.15 * Math.sin(a)]
+        return row === 1 && i === 5
+          ? <circle key={`${row}-${i}`} cx={x} cy={y} r="9" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="4 4" />
+          : <circle key={`${row}-${i}`} cx={x} cy={y} r={row ? 9 : 6} />
+      }))}
+      <path d="M100 226 L112 246 L100 276 L88 246 Z" />
+    </g>
+  }
   if (num === 42) {
     // יושבים במעגל, ומקום אחד פנוי
     return <g fill="currentColor">
